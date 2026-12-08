@@ -1733,6 +1733,15 @@ HuggingFace model directory.
 * Hybrid and chat answers from general knowledge are not grounded and can be wrong; the hosted
   backend sends questions and passages to the API provider and is limited by its quotas.
 
+ ## Acknowledgement
+
+Anthropic’s Claude and Claude Code assisted me throughout
+this project: Claude Code helped write the training, evaluation
+and browser inference code, and both tools helped draft
+and edit the manuscript text and tables. I reviewed and checked
+all generated code and every reported number myself, and I
+take full responsibility for the results presented here. 
+
 ## Related projects
 
 - ManuVox recognises 250 isolated American Sign Language signs from a webcam and speaks the result as a short English sentence, running entirely in the browser so video never leaves the device ([live demo](https://swapnil007-curious.github.io/ManuVox/), [code](https://github.com/Swapnil007-Curious/ManuVox)).
