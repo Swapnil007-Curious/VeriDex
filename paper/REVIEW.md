@@ -781,3 +781,34 @@ No new experiments were run and no number changed. Fixes that concern shared tex
 - **Needs new annotation, experiments or recomputation:** human validation of test items and judge (Issues 1, 2), re-scoring with sentence-level premises (3), a fresh confirmatory split (6), equal-length chunk controls and G4H (7a, 7c), a second annotator and an interval for 7 of 20 (11; the interval would be a new number), 10,000 bootstrap resamples (14; the bootstrap rows are pinned by the frozen-results tests).
 - **Author decisions:** the title (12); an archived copy of the extended version, e.g. on arXiv, to replace the repository link in [7] (13); a city in the author block and anonymisation if the venue is double-blind (16); "we" in the body against "I" in the acknowledgment, whose wording is the author's.
 - **Left as they are:** small counts stay numerals because they are generated macros; the lexical-overlap measure and the quantisation are not described (the quantisation is not recorded in the results); whether arXiv-only references have archival versions was not checked; Fig. 2 keeps its fonts and legend position; the split of Section VI around Table III comes from float placement; Holm is cited by name only (a reference would need verification).
+
+# Fourth review: IEEE version before IJCNN 2027 submission (2026-12-10)
+
+Read as a skeptical IJCNN reviewer. The five weakest points, most serious first.
+
+1. **Test data.** The test splits are small (85 and 56 questions), the same small model generated
+   and filtered them, no person checked them, and the unanswerable questions are plainly out of
+   scope, so refusal rates say little. Needs new annotation.
+2. **Judge and error labels.** The NLI judge is not validated against human labels or a second
+   judge, 7 of the 20 sampled failures are artifacts of the automatic evaluation, and the error
+   labels come from a single pass by one annotator. Needs new annotation.
+3. **Baselines and controls.** No equal-length fixed-window control for the structural chunker, no
+   external verifier baseline (an NLI release filter or a Self-RAG or CRAG-style critic), one local
+   generator only, and G2H changes the model, the budgets and the reasoning at once with no G4H.
+   Needs new runs.
+4. **Novelty and post hoc choices.** The components are standard, so the paper rests on its
+   evaluation; the primary family was fixed after the test results were known, and the test runs
+   used working trees with uncommitted changes. Needs a fresh confirmatory split; the text already
+   states both facts.
+5. **Wording that claimed more than the data.** Fixed in both versions (sentences in
+   `paper/EDITS.md`, 2026-12-10): "without hosting costs" became "on free service tiers"; "Coverage
+   goes with correctness" became "Coverage and correctness are associated"; the self-correction
+   citation now matches what the cited paper studies (self-correction without external feedback);
+   the long research-question sentence is split into two questions; the generation models and
+   result dates are stated, and the limitations say the hosted model behind a name can change.
+
+**Open, for the author.** The cross-domain sentence (both versions) says CS/AI faithfulness is lower
+at every stage "largely because the small model leaves 44.7% of its CS/AI sentences uncited". G3
+and G4 have no uncited sentences yet stay at 0.455 and 0.444 against 0.866 and 0.878, and for G2
+the uncited share and the lower support of cited sentences (0.462 against 0.862) each account for
+about half of the gap. The sentence was left as it is.

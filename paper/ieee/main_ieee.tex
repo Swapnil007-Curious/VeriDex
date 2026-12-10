@@ -2,6 +2,16 @@
 % The full version is ../main.tex; this version reuses its generated tables (../tables/*.tex), the
 % number macros (../tables/numbers.tex), the figures and the bibliography, and cites the full
 % version as the extended version for the appendix material.
+
+% ---------------------------------------------------------------- review copy
+% \anontrue: the author block reads "Anonymous Author(s)", the code and demo links are withheld,
+% the Acknowledgment is hidden and the extended version is cited without its author and link.
+% \anonfalse (default): everything shows. main_ieee_anon.tex builds the anonymous copy
+% (main_ieee_anon.pdf) from this file without editing it.
+\newif\ifanon
+\anonfalse
+\ifdefined\BuildAnonymousCopy\anontrue\fi
+
 \RequirePackage[T1]{fontenc}% before the class, so that IEEEtran selects Times in T1
 \documentclass[conference]{IEEEtran}
 \usepackage{cite}
@@ -17,7 +27,8 @@
 \usepackage[hidelinks]{hyperref}
 % PDF metadata: the title and the author only.
 \hypersetup{pdftitle={VeriDex: Structure-Aware Retrieval and Citation Checking for Question Answering over Statutes and Textbooks},
-  pdfauthor={Swapnil Shukla}, pdfsubject={}, pdfkeywords={}, pdfcreator={}}
+  pdfsubject={}, pdfkeywords={}, pdfcreator={}}
+\ifanon\hypersetup{pdfauthor={Anonymous Author(s)}}\else\hypersetup{pdfauthor={Swapnil Shukla}}\fi
 \graphicspath{{../}}
 
 % ---------------------------------------------------------------- length controls
@@ -34,6 +45,7 @@
 % ---------------------------------------------------------------- numbers and shared macros
 \input{../macros.tex}
 \input{../tables/numbers.tex}
+\fulltablesfalse % no web-app rows in Table I, no repeated definitions in Table III's notes
 
 % Generated tables: IEEE style puts the title above the table and the notes below it.
 \makeatletter
@@ -46,15 +58,28 @@
 \newcommand{\SecRef}[1]{Section~\ref{#1}}
 % Fig. 1 boxes, wider than in the preprint's narrower column
 \newcommand{\pipelinebox}{38mm}
+% DOIs in the references (references_ieee.bib: note = {\doi{...}}); IEEEtran.bst has no doi field.
+\newcommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+% Code and demo availability (footnote in the introduction).
+\ifanon
+\newcommand{\Availability}{Code and demo links withheld for review.}
+\else
+\newcommand{\Availability}{Code and demo availability: code at
+  \url{https://github.com/Swapnil007-Curious/VeriDex}, demo at
+  \url{https://swapnil007-curious.github.io/VeriDex/}.}
+\fi
 
 \begin{document}
 
 \title{VeriDex: Structure-Aware Retrieval and Citation Checking for Question Answering over Statutes and Textbooks}
 
+\ifanon
+\author{\IEEEauthorblockN{Anonymous Author(s)}}
+\else
 \author{\IEEEauthorblockN{Swapnil Shukla}
-\IEEEauthorblockA{\textit{Independent Researcher}\\
-India\\
+\IEEEauthorblockA{Independent Researcher, India\\
 swapnil.shukla.usa@gmail.com}}
+\fi
 
 \maketitle
 
@@ -67,10 +92,11 @@ swapnil.shukla.usa@gmail.com}}
 \ifshowdeployment\input{sections/deployment}\fi
 \input{sections/limitations}
 \input{sections/conclusion}
-\input{../sections/acknowledgment}
+\ifanon\else\input{../sections/acknowledgment}\fi
 
 \bibliographystyle{IEEEtran}
-% references_ieee.bib is ../references.bib without the urls IEEE style omits (scripts/paper_tables.py)
-\bibliography{references_ieee}
+% references_ieee.bib is ../references.bib in the form IEEEtran.bst expects (scripts/paper_tables.py);
+% references_ieee_anon.bib is the same with the extended version cited anonymously.
+\ifanon\bibliography{references_ieee_anon}\else\bibliography{references_ieee}\fi
 
 \end{document}

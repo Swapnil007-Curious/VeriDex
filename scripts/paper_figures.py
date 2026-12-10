@@ -30,6 +30,7 @@ BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#dcdbd7"
 COLW = 3.15  # inches, ACL single column
 IEEE_COLW = 3.5  # inches, IEEE conference single column
+# All text is at least 7 pt at the printed width (figures are drawn at column width).
 
 plt.rcParams.update(
     {
@@ -37,9 +38,9 @@ plt.rcParams.update(
         "font.size": 7,
         "axes.labelsize": 7,
         "axes.titlesize": 7.5,
-        "xtick.labelsize": 6.5,
-        "ytick.labelsize": 6.5,
-        "legend.fontsize": 6.5,
+        "xtick.labelsize": 7,
+        "ytick.labelsize": 7,
+        "legend.fontsize": 7,
         "axes.edgecolor": MUTED,
         "axes.labelcolor": INK,
         "xtick.color": MUTED,
@@ -152,9 +153,16 @@ def retrieval_deltas(
             handles=handles, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.01)
         )
         fig.subplots_adjust(left=0.30, right=0.97, top=0.95, bottom=0.2)
-    else:  # short variant: the legend goes into the empty right part of the CS/AI panel
-        axes[-1].legend(handles=handles, loc="center right", frameon=False)
+    else:  # short variant: the legend goes below the y labels, left of the axis label
         fig.subplots_adjust(left=0.30, right=0.97, top=0.95, bottom=0.17)
+        fig.legend(
+            handles=handles,
+            loc="lower left",
+            bbox_to_anchor=(0.0, 0.0),
+            frameon=False,
+            borderaxespad=0.0,
+            handlelength=1.6,
+        )
     fig.savefig(FIG / name, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
@@ -229,7 +237,7 @@ def selective() -> None:
                 (float(p["coverage"]), float(p["accuracy_answered"])),
                 xytext=(-2, -26),
                 textcoords="offset points",
-                fontsize=6,
+                fontsize=7,
                 color=INK,
                 ha="center",
                 arrowprops={"arrowstyle": "-", "color": MUTED, "linewidth": 0.5},
@@ -246,7 +254,7 @@ def selective() -> None:
     handles, labels = axes[1].get_legend_handles_labels()
     handles.append(Line2D([], [], marker="o", color=MUTED, linestyle="none", markersize=4))
     labels.append("marker: no threshold")
-    axes[1].legend(handles, labels, loc="upper right", frameon=False, handlelength=2.2, fontsize=6)
+    axes[1].legend(handles, labels, loc="upper right", frameon=False, handlelength=2.2, fontsize=7)
     fig.subplots_adjust(left=0.13, right=0.98, top=0.9, bottom=0.22, wspace=0.12)
     fig.savefig(FIG / "selective.pdf", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
@@ -297,7 +305,7 @@ def latency() -> None:
                 f"  {left:.1f} {unit}" if unit == "s" else f"  {left:,.0f} {unit}",
                 va="center",
                 ha="left",
-                fontsize=6.3,
+                fontsize=7,
                 color=INK,
             )
         ax.set_yticks(range(len(items)), [x[0] for x in items[::-1]])
@@ -356,7 +364,7 @@ def latency() -> None:
 def main() -> int:
     FIG.mkdir(parents=True, exist_ok=True)
     retrieval_deltas()
-    retrieval_deltas("retrieval_deltas_ieee.pdf", width=IEEE_COLW, row_h=0.22)
+    retrieval_deltas("retrieval_deltas_ieee.pdf", width=IEEE_COLW, row_h=0.2)
     selective()
     latency()
     print("wrote", ", ".join(p.name for p in sorted(FIG.glob("*.pdf"))))

@@ -130,6 +130,18 @@ FACTS = [
         "DESIGN.md (Performance: 'start loading once the page has loaded and gone idle')",
     ),
     (
+        "The web app searches one combined library of all its collections, takes spoken questions through the browser's speech recognition (after a one-time notice naming the browser's speech service), can read answers aloud and shows the Dex guide; the Worker rate-limits each visitor.",
+        "web-static/src/engine.ts and DESIGN.md (Retrieval merge); web-static/src/main.ts (voiceNotice, startVoice); web-static/src/voice/; web-static/src/dex/; web-static/index.html (voice-notice dialog, Settings: Voice, Dex); deploy/worker/src/index.ts (settings) and limits.ts",
+    ),
+    (
+        "The unevaluated web-app collections cover Indian constitutional, tax and criminal law, human biology, and physics and chemistry.",
+        "web-static/public/data/manifest.json (collections with evaluated: false)",
+    ),
+    (
+        "The stated result dates are the UTC dates on which the test runs finished and wrote their results.",
+        "run_info.utc_time in results/tables/generation_test*.meta.json and collections/cs_ai/results/tables/generation_test*.meta.json",
+    ),
+    (
         "Answers are about one sentence long; verification releases or withholds whole answers and drops no sentence.",
         "paper/data/sentence_stats.json (sentences_per_answer); src/ragsys/agents/orchestrator.py (outcomes answered/abstained)",
     ),

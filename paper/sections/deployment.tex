@@ -3,11 +3,12 @@
 
 \paragraph{Architecture.}
 The public assistant is a static site on GitHub Pages plus a proxy on the Cloudflare Workers free plan; model calls use the provider's free API tier, so the app is free only within that tier's quotas.
-In the browser, a Web Worker embeds the question with bge-small-en-v1.5 (ONNX, half precision, Transformers.js) and searches the structural chunks of all \V{lib.collections} collections (\V{lib.passages} passages from \V{lib.docs} documents).
+In the browser, a Web Worker embeds the question with bge-small-en-v1.5 (ONNX, half precision, Transformers.js) and searches one combined library that holds the structural chunks of all \V{lib.collections} collections (\V{lib.passages} passages from \V{lib.docs} documents).
 The vectors are stored as int8 with one scale per vector (\V{lib.vecgz}\,MB gzip), verified by SHA-256 and kept in the Cache API; passage text is fetched per hit from small shards.
 A passage counts as evidence when its cosine reaches its collection's gate threshold (\V{lib.cl.thr} for consumer law and \V{lib.csapp.thr} for CS/AI, a low percentile of the top-1 dev scores of answerable questions; \V{lib.il.thr} for the others).
 Packing, citation handling, the guards and the grounded loop are ported to TypeScript, and browser tests check that query embeddings and top results match the Python stack.
 The Worker holds the API key, builds every system prompt from the Python pipeline's texts, streams replies from \mbox{\V{wk.model}} and enforces rate limits (\V{wk.per10} requests per ten minutes and \V{wk.perday} per day per visitor, \V{wk.global} per day in all). Retrieval, uploads and history stay in the browser (\S\ref{sec:ethics}).
+Questions can also be spoken, through the browser's speech recognition, and answers read aloud, and a pixel-art guide, Dex, reacts to searches, answers and checks.
 
 \paragraph{Measurements.}
 We measured on the laptop with headless Chromium and a local static server (Figure~\ref{fig:latency} and Table~\ref{tab:deploy}, Appendix~\ref{app:tables}).

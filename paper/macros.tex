@@ -17,6 +17,12 @@
 % the sentence is printed with its numbers.
 \newcommand{\pending}[1]{\ifcsGtwoHready#1\else\textcolor{pendingcolor}{[CS/AI result pending: the G2H run is incomplete.]}\fi}
 
+% Generated tables: \fulltablestrue (the full version) prints all their rows and notes; the IEEE
+% version sets \fulltablesfalse, which drops the web-app rows of the collections table and the
+% definitions that the notes of the compact bootstrap table repeat from the answer-quality table.
+\newif\iffulltables
+\fulltablestrue
+
 % ---------------------------------------------------------------- misc
 \newcommand{\sys}[1]{\textsf{#1}}
 \newcommand{\cmd}[1]{\texttt{#1}}

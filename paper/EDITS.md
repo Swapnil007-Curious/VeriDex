@@ -1,3 +1,91 @@
+# Edits: IJCNN 2027 refinement (2026-12-10)
+
+Wording, links, the review copy and IEEE formatting. No result, macro value, citation or claim
+strength changed; `scripts/paper_claims.py` reports 0 failures. The Acknowledgment is unchanged.
+q064 and the frozen results are untouched.
+
+## Links and identity
+
+- Full version, introduction: the codename is removed, and the last sentence and its footnote
+  became a paragraph.
+  - old: We study these questions with VeriDex (codename \emph{agentic-rag}), an open pipeline ...
+  - new: We study these questions with VeriDex, an open pipeline ...
+  - old: The code, configurations, result tables and the scripts that generate every number in this paper are public.\footnote{\url{https://github.com/Swapnil007-Curious/VeriDex}}
+  - new: \paragraph{Code and demo availability.} The code, configurations, result tables and the scripts that generate every number in this paper are at \url{https://github.com/Swapnil007-Curious/VeriDex}, and the demo runs at \url{https://swapnil007-curious.github.io/VeriDex/}.
+- IEEE version, introduction footnote: `\url{https://github.com/Swapnil007-Curious/VeriDex}` became
+  `\raggedright\Availability`, which prints "Code and demo availability: code at <repo>, demo at
+  <site>." or, in the review copy, "Code and demo links withheld for review."
+- IEEE author block: `\textit{Independent Researcher}\\India` became `Independent Researcher, India`,
+  as in the full version.
+- Deploy table (generated): "Cold load to ready, localhost" became "Cold load to ready, local server".
+
+## Review copy
+
+`\newif\ifanon` at the top of `ieee/main_ieee.tex` (default `\anonfalse`). With `\anontrue` the
+author block and PDF author read "Anonymous Author(s)", the availability footnote reads "Code and
+demo links withheld for review.", the Acknowledgment is not input and the bibliography is
+`ieee/references_ieee_anon.bib`, where the extended version is "Anonymous, Extended version of this
+paper, Withheld for review, 2026". `ieee/main_ieee_anon.tex` defines `\BuildAnonymousCopy` and
+inputs `main_ieee.tex`, so both copies build from one file.
+
+## Non-prose changes
+
+- Result dates: `repro.<run>.date` macros (UTC date of `run_info.utc_time`, 6 runs) and a sentence
+  in both setup sections that states them.
+- IEEE references (`ieee/references_ieee*.bib`, generated): DOIs as `doi:` links, linked arXiv ids,
+  proceedings urls where there is no DOI, IEEE abbreviations of venue names, and a capital kept
+  after "?" in titles ("Hallucination-free? Assessing").
+- `\iffulltables` (`macros.tex`, default true): the IEEE version sets it false, which drops the
+  web-app rows of the collections table and the definitions that the compact bootstrap table's
+  notes repeat from the answer-quality table.
+- Figures: all text at least 7 pt at the printed width; the legend of the IEEE retrieval figure
+  moved below the axis labels, where it no longer covers an error bar.
+
+## Changed sentences, full version (`sections/`)
+
+- abstract: "A static deployment runs retrieval in the browser over \V{lib.passages} passages without hosting costs." -> "A static deployment on free service tiers runs retrieval in the browser over \V{lib.passages} passages."
+- introduction: "For statutes the cost of an unsupported sentence is concrete: a wrong time limit or monetary threshold misleads a reader who cannot easily check the source." -> "On statutes, an unsupported sentence can state a wrong time limit or monetary threshold that the reader cannot easily check."
+- introduction, contribution 4: "A static site without hosting costs searches ..." -> "A static site on free service tiers searches ..."
+- setup, new sentence after the hosted generator: "The qwen2.5:3b test runs finished on \V{repro.cl.gen.date} (consumer law) and \V{repro.cs.gen.date} (CS/AI) and the \gptoss{} runs on \V{repro.cl.g2h.date} and \V{repro.cs.g2h.date} (UTC; Table~\ref{tab:access})."
+- results: "Coverage goes with correctness, although both depend on the question type:" -> "Coverage and correctness are associated, although both also depend on the question type:"
+- results: "... in line with weak self-critique by small models \citep{huang2024selfcorrect}." -> "... in line with weak self-correction without external feedback \citep{huang2024selfcorrect}."
+- results, Generator scale: deleted "A larger generator helps, if at all, on the textbooks."
+- deployment: "... and searches the structural chunks of all \V{lib.collections} collections ..." -> "... and searches one combined library that holds the structural chunks of all \V{lib.collections} collections ..."
+- deployment, new sentence: "Questions can also be spoken, through the browser's speech recognition, and answers read aloud, and a pixel-art guide, Dex, reacts to searches, answers and checks."
+- ethics: "... on Indian constitutional, tax and criminal law and on human biology that have no quality evaluation at all, ..." -> "... on Indian constitutional, tax and criminal law, on human biology and on physics and chemistry that have no quality evaluation at all, ..."
+- ethics, new sentence: "Spoken questions go to the browser's speech service (in Chrome, Google processes the audio), which the app states before voice input is first used."
+- limitations: "... hosted APIs are not guaranteed to be bit-reproducible." -> "... hosted APIs are not guaranteed to be bit-reproducible, and the hosted model behind a name can change."
+
+## Changed sentences, IEEE version (`ieee/sections/`)
+
+- introduction: "For statutes the cost is concrete: a wrong time limit or monetary threshold misleads a reader who cannot easily check the source." -> "On statutes, an unsupported sentence can state a wrong time limit or monetary threshold that the reader cannot easily check."
+- introduction: "For the small domain collections that individual practitioners build, we ask which design choices change what the generator actually sees (chunkers are usually compared by Recall@$k$, which ignores how many retrieved chunks fit into the generator's token budget) and what verification buys and costs (withholding answers raises the faithfulness of what is released but fails users on answerable questions, and a check sharing its criterion with the metric can look better than it is)." -> "For small domain collections built by individual practitioners, we ask two questions. Which design choices change what the generator sees? Chunkers are usually compared by Recall@$k$, which ignores how many retrieved chunks fit into the generator's token budget. And what does verification gain and cost? Withholding answers raises the faithfulness of released answers but fails users on answerable questions, and a check sharing its criterion with the metric can look better than it is."
+- introduction, contribution (i): "a measurement of chunkers by token-budget coverage, under which section-aligned chunks raise coverage on the statutes (on the textbooks the difference is not significant) and ..." -> "a measurement of chunkers by token-budget coverage: section-aligned chunks raise coverage on the statutes but not significantly on the textbooks, and ..."
+- introduction, contribution (iv): "a static deployment without hosting costs" -> "a static deployment on free service tiers"
+- related: "or by a convex combination" -> "or a convex combination"; "under a fixed computation budget, and our token-budget coverage applies the same view to chunkers" -> "under a fixed compute budget, and our token-budget coverage applies this view to chunkers"
+- system: "every run records its configuration, its git commit (and whether the working tree had uncommitted changes) and its hardware." -> "runs record their configuration, git commit (flagging uncommitted changes) and hardware."
+- system: "(\V{gen.budget} for the local model, \V{h.budget} for the hosted one)" -> "(local model \V{gen.budget}, hosted \V{h.budget})"
+- setup: "(the share of a question's gold provisions covered by the top $k$ chunks)" -> "(the share of a question's gold provisions in the top $k$ chunks)"
+- setup: "the NLI \emph{support of cited sentences} separately." -> "the NLI \emph{support of cited sentences}."
+- setup, new sentence: "The qwen2.5:3b test runs finished on \V{repro.cl.gen.date} (consumer law) and \V{repro.cs.gen.date} (CS/AI) and the \gptoss{} runs on \V{repro.cl.g2h.date} and \V{repro.cs.g2h.date} (UTC)."
+- setup: "The hosted runs stopped before reaching G4H, ..., so G4H has no results." -> "The hosted runs stopped before G4H, ..., so it has no results."
+- setup: "comparing only jointly answered questions would score a stricter system on an easier subset." -> "... scores a stricter system on an easier subset."
+- setup: "A family of \V{prim.m} primary comparisons, fixed after the first draft (when the test results were known), is also tested with paired permutation tests and Holm's correction: structural against naive coverage, and G4 against G2 in released-answer faithfulness and accuracy, on both collections, plus ..." -> "A family of \V{prim.m} primary comparisons, fixed after the first draft with the test results known, also gets paired permutation tests and Holm's correction: structural against naive coverage and G4 against G2 in released-answer faithfulness and accuracy on both collections, plus ..."
+- results: "Coverage goes with correctness, although both depend on the question type:" -> "Coverage and correctness are associated, although both also depend on the question type:"
+- results: "... in line with weak self-critique by small models~\cite{huang2024selfcorrect}." -> "... in line with weak self-correction without external feedback~\cite{huang2024selfcorrect}."
+- results: deleted "A larger generator helps, if at all, on the textbooks."
+- results: "which also brings a larger context budget, a larger output limit and hidden reasoning." -> "which also brings larger context and output budgets and hidden reasoning."
+- results: "Run on the provider's hardware, it is much faster than the local model on the laptop CPU (median ..." -> "On the provider's hardware it is much faster than the local model on the laptop (median ..."
+- deployment: "... and searches \V{lib.passages} int8 passage vectors (\V{lib.vecgz}\,MB gzip) ..." -> "... and searches one combined library of all \V{lib.collections} collections (\V{lib.passages} int8 passage vectors, \V{lib.vecgz}\,MB gzip) ..."
+- deployment, new sentence: "The site also takes spoken questions and shows a pixel-art guide, Dex, and the proxy limits each visitor to \V{wk.per10} requests per ten minutes and \V{wk.perday} per day."
+- limitations: "Quantized local inference and hosted APIs are not guaranteed to be bit-reproducible, and the test runs were made from working trees with uncommitted changes whose diffs were not recorded." -> "Quantized local inference and hosted APIs are not guaranteed to be bit-reproducible, the hosted model behind a name can change, and the test runs used working trees with uncommitted changes whose diffs were not kept."
+- conclusion: "On held-out questions, structure-aware chunking increased ..." -> "On the test splits, structure-aware chunking increased ..."
+
+## Changed sentences, generated captions
+
+- primary table: "This family was fixed after the first draft, as a robustness check of the bootstrap intervals." -> "This family was fixed after the first draft, as a second check of the bootstrap intervals."
+- collections and compact bootstrap tables: no wording change; one notes sentence each is wrapped in `\iffulltables`.
+
 # Edits: IEEE version and writing refinement (2026-11-23)
 
 This file lists every sentence changed in the writing pass on the full version (`paper/main.tex`),

@@ -14,7 +14,7 @@ Sampling failures reveals only false negatives of the judge; its false positives
 \paragraph{Scope of the comparisons.}
 Only one local and one hosted generator were tested; the hosted one also changes the context budget, output limit and reasoning, and was tested without guards and critic. G5 and G6 were run only on consumer law\ifcsGtwoHready\else, and G2H is so far complete only on consumer law\fi.
 The primary family for multiple-comparison correction was fixed after the first draft and does not include the CS/AI generator comparison.
-Generation used temperature \V{gen.temp} with a fixed seed and cached responses, but quantised local inference and hosted APIs are not guaranteed to be bit-reproducible. The test runs were made from working trees with uncommitted changes whose diffs were not recorded.
+Generation used temperature \V{gen.temp} with a fixed seed and cached responses, but quantised local inference and hosted APIs are not guaranteed to be bit-reproducible, and the hosted model behind a name can change. The test runs were made from working trees with uncommitted changes whose diffs were not recorded.
 
 \paragraph{Coverage, language and licensing.}
 The corpora are small: \V{cl.docs} statutory documents and selected chapters of \V{cs.docs} textbooks. Tables, figures and equations lose their layout, scanned PDFs are not supported, Hindi text is removed, and all material is English. Several textbooks are licensed for non-commercial use only.

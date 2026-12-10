@@ -17,13 +17,14 @@ From the repository root (Windows PowerShell; the same commands work in a POSIX 
 ```powershell
 .venv\Scripts\Activate.ps1
 pip install -r paper/requirements.txt          # matplotlib, only needed for the figures
-python scripts/paper_tables.py                 # tables/*.tex, tables/numbers.tex, data/*.csv|json, ieee/references_ieee.bib
+python scripts/paper_tables.py                 # tables/*.tex, tables/numbers.tex, data/*.csv|json, ieee/references_ieee*.bib
 python scripts/paper_figures.py                # figures/*.pdf
 python scripts/paper_claims.py                 # CLAIMS.md (exit code 1 if any number disagrees with its source)
 cd paper
 tectonic main.tex                              # main.pdf (full version)
 cd ieee
 tectonic main_ieee.tex                         # main_ieee.pdf (IEEE version)
+tectonic main_ieee_anon.tex                    # main_ieee_anon.pdf (anonymous review copy)
 ```
 
 [Tectonic](https://tectonic-typesetting.github.io/) downloads the LaTeX packages it needs on first
@@ -36,7 +37,7 @@ twice), and the same for `ieee/main_ieee.tex` from inside `ieee/`. To use Overle
 
 `ieee/main_ieee.tex` starts with switches for optional blocks (each comment gives its approximate
 size): the selective-prediction figure, the error-category table, the table of Holm-corrected
-tests, the deployment section and the cross-domain subsection. With the defaults the paper is 6
+tests, the deployment section and the cross-domain paragraph. With the defaults the paper is 6
 pages including references. For a longer limit, turn blocks on and, if there is room, input more of
 the generated tables (`../tables/retrieval_test`, `generation_extra`, `pertype`, `filters`). For a
 shorter one, turn blocks off. The section text is in `ieee/sections/*.tex`.
@@ -73,8 +74,8 @@ cd paper; tectonic main.tex
 | `main.tex` | full version: preamble, title, section order |
 | `macros.tex` | macros shared by both versions (`\V`, the pending-result switches, `\cmd`, `\gptoss`) |
 | `sections/*.tex` | the text of the full version; `sections/acknowledgment.tex` is input by both versions |
-| `ieee/main_ieee.tex`, `ieee/sections/*.tex` | the IEEE version; `ieee/IEEEtran.cls` (v1.8b) and `ieee/IEEEtran.bst` (v1.14) are the official IEEE files |
-| `ieee/references_ieee.bib` | generated from `references.bib` for IEEEtran.bst (urls dropped where a venue or arXiv id exists, arXiv ids as `howpublished`, no editors, publisher, address or month for proceedings) |
+| `ieee/main_ieee.tex`, `ieee/sections/*.tex` | the IEEE version; `ieee/IEEEtran.cls` (v1.8b) and `ieee/IEEEtran.bst` (v1.14) are the official IEEE files. The switch `\ifanon` at the top of `main_ieee.tex` (default `\anonfalse`) makes the review copy: author block "Anonymous Author(s)", code and demo links withheld, no Acknowledgment, the extended version cited without author or link; `ieee/main_ieee_anon.tex` builds that copy without editing the file. `\fulltablesfalse` drops the web-app rows of the collections table and the definitions that the compact bootstrap table's notes repeat |
+| `ieee/references_ieee.bib` | generated from `references.bib` for IEEEtran.bst: DOIs as `doi:` links (IEEEtran.bst has no doi field, so they go into `note`), arXiv ids as linked `howpublished`, proceedings urls kept where there is no DOI, IEEE abbreviations of venue names, no editors, publisher, address or month for proceedings. `ieee/references_ieee_anon.bib` is the same with the extended version cited anonymously |
 | `tables/` | generated: one file per table, `numbers.tex` (the `\V{key}` macros), the prompts, error examples and commands of the appendix. Each table states `\TabCaption{label}{title}{notes}`; the full version prints one caption below the table, the IEEE version the title above and the notes below |
 | `figures/` | generated vector figures (`retrieval_deltas_ieee.pdf` is the IEEE-column variant); Figure 1 is TikZ in `figures/pipeline.tex` |
 | `data/` | inputs and snapshots used by the scripts: corpus statistics, derived bootstraps, selective-prediction curves, latency, the error-analysis sample and labels, `macro_sources.json` (key -> source file and field), `reference_verification.json` |

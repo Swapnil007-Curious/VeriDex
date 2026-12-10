@@ -8007,10 +8007,10 @@
   "raw": 7
  },
  "repro.head": {
-  "text": "9b88d5a",
+  "text": "44755ce",
   "source": ".git",
   "field": "git rev-parse --short HEAD (when the tables were built)",
-  "raw": "9b88d5a"
+  "raw": "44755ce"
  },
  "repro.cl.ret": {
   "text": "0e9f373",
@@ -8018,11 +8018,23 @@
   "field": "run_info.git.commit[:7]",
   "raw": "0e9f373a2a9c8a16d4865382715442959f7cd657"
  },
+ "repro.cl.ret.date": {
+  "text": "2026-11-10",
+  "source": "results/tables/retrieval_test.meta.json",
+  "field": "run_info.utc_time[:10]",
+  "raw": "2026-11-10T16:22:51+00:00"
+ },
  "repro.cl.gen": {
   "text": "1715a80",
   "source": "results/tables/generation_test.meta.json",
   "field": "run_info.git.commit[:7]",
   "raw": "1715a80ad9b3ff1086d2f7c7fb6dfe261a5ab65a"
+ },
+ "repro.cl.gen.date": {
+  "text": "2026-11-10",
+  "source": "results/tables/generation_test.meta.json",
+  "field": "run_info.utc_time[:10]",
+  "raw": "2026-11-10T23:10:49+00:00"
  },
  "repro.cl.g2h": {
   "text": "0901974",
@@ -8030,11 +8042,23 @@
   "field": "run_info.git.commit[:7]",
   "raw": "09019742fcb6dc28d8d7fad8eaf3fedf074ab3bc"
  },
+ "repro.cl.g2h.date": {
+  "text": "2026-11-12",
+  "source": "results/tables/generation_test_ablation.meta.json",
+  "field": "run_info.utc_time[:10]",
+  "raw": "2026-11-12T21:38:54+00:00"
+ },
  "repro.cs.ret": {
   "text": "1bba6c3",
   "source": "collections/cs_ai/results/tables/retrieval_test.meta.json",
   "field": "run_info.git.commit[:7]",
   "raw": "1bba6c3691d33ba0291538c7215ba6c81d825e24"
+ },
+ "repro.cs.ret.date": {
+  "text": "2026-11-11",
+  "source": "collections/cs_ai/results/tables/retrieval_test.meta.json",
+  "field": "run_info.utc_time[:10]",
+  "raw": "2026-11-11T03:26:05+00:00"
  },
  "repro.cs.gen": {
   "text": "1bba6c3",
@@ -8042,11 +8066,23 @@
   "field": "run_info.git.commit[:7]",
   "raw": "1bba6c3691d33ba0291538c7215ba6c81d825e24"
  },
+ "repro.cs.gen.date": {
+  "text": "2026-11-11",
+  "source": "collections/cs_ai/results/tables/generation_test.meta.json",
+  "field": "run_info.utc_time[:10]",
+  "raw": "2026-11-11T05:11:18+00:00"
+ },
  "repro.cs.g2h": {
   "text": "2e9a77b",
   "source": "collections/cs_ai/results/tables/generation_test_ablation.meta.json",
   "field": "run_info.git.commit[:7]",
   "raw": "2e9a77be639c42883d8d66384589381fa74ca9a5"
+ },
+ "repro.cs.g2h.date": {
+  "text": "2026-11-16",
+  "source": "collections/cs_ai/results/tables/generation_test_ablation.meta.json",
+  "field": "run_info.utc_time[:10]",
+  "raw": "2026-11-16T20:53:18+00:00"
  },
  "hw.cpu": {
   "text": "Intel Core i3-1115G4, 3.00GHz",
